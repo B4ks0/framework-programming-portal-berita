@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
-
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Dashboard') - Admin {{ config('app.name') }}</title>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800"
-                                rel="stylesheet">
+                        rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-base-200 font-sans antialiased">
@@ -36,7 +35,8 @@ from-secondary to-primary text-white">
            // Daftar menu: [nama route, label, ikon]
            $menus = [
                ['admin.dashboard', 'Dashboard', 'dashboard'],
-               // menu Kategori & Berita ditambahkan di Pertemuan 12
+               ['admin.categories.index', 'Kategori', 'tag'],
+               ['admin.posts.index', 'Berita', 'newspaper'],
            ];
        @endphp
 
@@ -75,11 +75,12 @@ hover:text-white">
 px-4 lg:px-8">
             <div class="navbar-start items-center gap-3">
                 <button @click="sidebarOpen = true" class="btn btn-text btn-square lg:hidden"
-aria-label="Buka menu">
+                        aria-label="Buka menu">
                     <x-icon name="menu" class="size-6" />
-                </button>
-                <h1 class="text-lg font-bold">@yield('title', 'Dashboard')</h1>
-            </div>
+
+                 </button>
+                 <h1 class="text-lg font-bold">@yield('title', 'Dashboard')</h1>
+             </div>
 
             {{-- Dropdown akun (dibuka/tutup dengan Alpine.js) --}}
             <div class="navbar-end">
@@ -94,25 +95,25 @@ aria-label="Buka menu">
                         <x-icon name="chevron-down" class="size-4 opacity-60" />
                     </button>
 
-                   <div x-show="open" x-cloak @click.outside="open = false" x-transition
-                        class="card absolute right-0 mt-2 w-52 shadow-xl ring-1 ring-base-content/10">
-                        <ul class="menu w-full">
-                            <li class="menu-title text-xs">{{ auth()->user()->email }}</li>
-                            <li>
-                                <form method="POST" action="{{ route('logout') }}">
-                                    @csrf
-                                    <button type="submit" class="text-error flex w-full items-center gap-2">
-                                       <x-icon name="logout" class="size-4" /> Keluar
-                                   </button>
-                               </form>
-                           </li>
-                       </ul>
-                   </div>
-               </div>
-           </div>
-       </header>
+                     <div x-show="open" x-cloak @click.outside="open = false" x-transition
+                          class="card absolute right-0 mt-2 w-52 shadow-xl ring-1 ring-base-content/10">
+                         <ul class="menu w-full">
+                             <li class="menu-title text-xs">{{ auth()->user()->email }}</li>
+                             <li>
+                                 <form method="POST" action="{{ route('logout') }}">
+                                     @csrf
+                                     <button type="submit" class="text-error flex w-full items-center gap-2">
+                                          <x-icon name="logout" class="size-4" /> Keluar
+                                      </button>
+                                  </form>
+                              </li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>
+          </header>
 
-       <main class="flex-1 p-4 lg:p-8">
+          <main class="flex-1 p-4 lg:p-8">
 
             {{-- Notifikasi (komponen "alert" FlyonUI) yang hilang sendiri setelah 4 detik --}}
             @if (session('success') || session('error'))
@@ -123,10 +124,9 @@ aria-label="Buka menu">
                     <x-icon :name="session('success') ? 'check-circle' : 'warning'" class="size-5" />
                     <span class="grow">{{ session('success') ?? session('error') }}</span>
                     <button @click="show = false" aria-label="Tutup"><x-icon name="x-mark"
-                                class="size-4" /></button>
+                        class="size-4" /></button>
                 </div>
-
-             @endif
+            @endif
 
             @yield('content')
         </main>
