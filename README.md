@@ -1,4 +1,4 @@
-# Portal Berita — Praktikum Pertemuan 12
+# Portal Berita — Praktikum Pertemuan 13
 
 Aplikasi login khusus admin dengan Laravel 12, Fortify, Spatie Permission, Tailwind CSS 4, FlyonUI, dan Alpine.js.
 
@@ -8,7 +8,7 @@ Aplikasi login khusus admin dengan Laravel 12, Fortify, Spatie Permission, Tailw
 2. Jalankan MySQL, lalu buat database melalui phpMyAdmin atau jalankan SQL berikut.
 
    ```sql
-   CREATE DATABASE db_blog_berita_p12 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE db_blog_berita_p13 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
 3. Ekstrak ZIP, buka terminal di folder `blog-berita`, dan jalankan `composer install`. Salin `.env.example` menjadi `.env` dengan `copy .env.example .env` di Command Prompt atau `cp .env.example .env` di Linux/macOS.
@@ -23,7 +23,9 @@ Aplikasi login khusus admin dengan Laravel 12, Fortify, Spatie Permission, Tailw
 
 6. Buka http://127.0.0.1:8000/login. ZIP menyertakan aset yang sudah dibangun. Jika mengubah CSS atau JavaScript, jalankan `npm ci --include=dev` sekali, lalu `npm run build` untuk memperbarui aset atau `npm run dev` selama pengembangan.
 
-Praktikum 12 menambahkan dashboard statistik dan CRUD kategori serta berita. Seeder menyiapkan sembilan artikel fiktif bergambar. Buat tautan gambar dengan `php artisan storage:link` sebelum membuka dashboard.
+Praktikum 13 meneruskan dashboard CRUD dengan beranda publik, slider 3 detik, daftar kategori, dan detail berita. Seeder menyiapkan sembilan artikel fiktif bergambar. Buat tautan gambar dengan `php artisan storage:link` sebelum membuka dashboard.
+
+Beranda publik tersedia di http://127.0.0.1:8000/. Hanya berita berstatus terbit yang tampil di halaman pengunjung.
 
 ## Akun praktikum
 

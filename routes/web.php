@@ -3,14 +3,16 @@
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\NewsController;
 use Illuminate\Support\Facades\Route;
 
-// Halaman depan (sementara masih bawaan Laravel, dibuat di Pertemuan 13)
-Route::get('/', function () {
-    return view('welcome');
-});
+// ================= HALAMAN PENGUNJUNG (FRONT END) =================
+Route::get('/', [NewsController::class, 'home'])->name('home');
+Route::get('/berita/{post:slug}', [NewsController::class, 'show'])->name('news.show');
+Route::get('/kategori/{category:slug}', [NewsController::class, 'category'])->name('news.category');
 
-// Halaman admin: wajib login (auth) DAN memiliki role admin (role:admin)
+// ================= HALAMAN ADMIN =================
+// Wajib login (auth) DAN memiliki role admin (role:admin)
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
