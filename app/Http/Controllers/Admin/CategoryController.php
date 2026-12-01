@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class CategoryController extends Controller
 {
@@ -39,7 +40,7 @@ class CategoryController extends Controller
         ]);
 
         // Slug dibuat otomatis dari nama. "Gaya Hidup" -> "gaya-hidup"
-        $validated['slug'] = Str::slug($validated['name']);
+        $validated['slug'] = $this->validatedSlug($validated['name']);
 
         Category::create($validated);
 
@@ -66,7 +67,7 @@ class CategoryController extends Controller
             'description' => 'nullable|string|max:255',
         ]);
 
-        $validated['slug'] = Str::slug($validated['name']);
+        $validated['slug'] = $this->validatedSlug($validated['name'], $category->id);
 
         $category->update($validated);
 
@@ -81,13 +82,25 @@ class CategoryController extends Controller
     {
         // Kategori yang masih dipakai berita tidak boleh dihapus
         if ($category->posts()->exists()) {
-            return back()->with('error', 'Kategori tidak bisa dihapus karena masih memiliki
-berita.');
+            return back()->with('error', 'Kategori tidak bisa dihapus karena masih memiliki berita.');
         }
 
         $category->delete();
 
         return redirect()->route('admin.categories.index')
             ->with('success', 'Kategori berhasil dihapus.');
+    }
+
+    private function validatedSlug(string $name, ?int $ignoreId = null): string
+    {
+        $slug = Str::slug($name);
+
+        if ($slug === '' || Category::where('slug', $slug)->whereKeyNot($ignoreId ?? 0)->exists()) {
+            throw ValidationException::withMessages([
+                'name' => 'Gunakan nama kategori yang menghasilkan alamat URL unik dan tidak kosong.',
+            ]);
+        }
+
+        return $slug;
     }
 }

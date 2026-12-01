@@ -11,19 +11,21 @@ Aplikasi login khusus admin dengan Laravel 12, Fortify, Spatie Permission, Tailw
    CREATE DATABASE db_blog_berita_p13 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
-3. Ekstrak ZIP, buka terminal di folder `blog-berita`, dan jalankan `composer install`. Salin `.env.example` menjadi `.env` dengan `copy .env.example .env` di Command Prompt atau `cp .env.example .env` di Linux/macOS.
+3. Kloning repository atau ekstrak ZIP. Buka terminal di direktori proyek dan jalankan `composer install`. Salin `.env.example` menjadi `.env` dengan `copy .env.example .env` di Command Prompt atau `cp .env.example .env` di Linux/macOS.
 4. Sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env` dengan konfigurasi lokal.
-5. Jalankan perintah ini.
+5. Jika `public/build/manifest.json` belum tersedia, jalankan `npm ci --include=dev` dan `npm run build`.
+6. Siapkan database, tautkan penyimpanan gambar, dan jalankan aplikasi.
 
    ```bash
    php artisan key:generate
    php artisan migrate --seed
+   php artisan storage:link
    php artisan serve
    ```
 
-6. Buka http://127.0.0.1:8000/login. ZIP menyertakan aset yang sudah dibangun. Jika mengubah CSS atau JavaScript, jalankan `npm ci --include=dev` sekali, lalu `npm run build` untuk memperbarui aset atau `npm run dev` selama pengembangan.
+7. Buka http://127.0.0.1:8000/ untuk beranda atau http://127.0.0.1:8000/login untuk login admin.
 
-Praktikum 13 meneruskan dashboard CRUD dengan beranda publik, slider 3 detik, daftar kategori, dan detail berita. Seeder menyiapkan sembilan artikel fiktif bergambar. Buat tautan gambar dengan `php artisan storage:link` sebelum membuka dashboard.
+Praktikum 13 meneruskan dashboard CRUD dengan beranda publik, slider 3 detik, daftar kategori, dan detail berita. Seeder menyiapkan sembilan artikel fiktif bergambar.
 
 Beranda publik tersedia di http://127.0.0.1:8000/. Hanya berita berstatus terbit yang tampil di halaman pengunjung.
 
@@ -38,4 +40,4 @@ Kedua akun di atas adalah akun demo lokal. Seeder membuat akun yang belum ada da
 
 Warna tema disetel di `resources/css/app.css`. Nilai akhir `--color-primary` adalah merah `oklch(58.6% 0.253 17.585)`.
 
-Setelah mengkloning repository GitHub atau jika `public/build/manifest.json` belum ada, jalankan `npm ci --include=dev` lalu `npm run build`. File `.env`, database lokal, `vendor`, dan `node_modules` dibuat masing-masing di komputer lokal.
+Jalankan `php artisan test` untuk pengujian. Tes memakai SQLite dalam memori dan memerlukan ekstensi PHP PDO SQLite.

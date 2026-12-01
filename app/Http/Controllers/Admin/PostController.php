@@ -8,6 +8,7 @@ use App\Models\Post;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class PostController extends Controller
 {
@@ -46,7 +47,7 @@ class PostController extends Controller
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = $this->validatedSlug($validated['title']);
         $validated['is_featured'] = $request->boolean('is_featured');   // checkbox -> true/false
         $validated['is_published'] = $request->boolean('is_published');
         $validated['published_at'] = $validated['is_published'] ? now() : null;
@@ -94,12 +95,11 @@ class PostController extends Controller
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = $this->validatedSlug($validated['title'], $post->id);
         $validated['is_featured'] = $request->boolean('is_featured');
         $validated['is_published'] = $request->boolean('is_published');
         // Pertahankan tanggal terbit lama; isi "sekarang" jika baru diterbitkan
-        $validated['published_at'] = $validated['is_published'] ? ($post->published_at ?? now())
-: null;
+        $validated['published_at'] = $validated['is_published'] ? ($post->published_at ?? now()) : null;
 
         $previousImage = $post->image;
         if ($request->hasFile('image')) {
@@ -136,5 +136,18 @@ class PostController extends Controller
 
         return redirect()->route('admin.posts.index')
             ->with('success', 'Berita berhasil dihapus.');
+    }
+
+    private function validatedSlug(string $title, ?int $ignoreId = null): string
+    {
+        $slug = Str::slug($title);
+
+        if ($slug === '' || Post::where('slug', $slug)->whereKeyNot($ignoreId ?? 0)->exists()) {
+            throw ValidationException::withMessages([
+                'title' => 'Gunakan judul berita yang menghasilkan alamat URL unik dan tidak kosong.',
+            ]);
+        }
+
+        return $slug;
     }
 }

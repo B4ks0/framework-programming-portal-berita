@@ -63,6 +63,7 @@ $post->category_id ?? '') == $category->id)>
                         <span class="block text-xs text-base-content/60">Matikan untuk menyimpan
 sebagai draft</span>
                     </span>
+                    <input type="hidden" name="is_published" value="0">
                     <input type="checkbox" name="is_published" value="1" class="switch switch-success"
                            @checked(old('is_published', $post->is_published ?? true))>
                 </label>
@@ -73,6 +74,7 @@ sebagai draft</span>
                        <span class="block text-xs text-base-content/60">Berita utama di halaman
 depan</span>
                    </span>
+                   <input type="hidden" name="is_featured" value="0">
                    <input type="checkbox" name="is_featured" value="1" class="switch switch-warning"
                           @checked(old('is_featured', $post->is_featured ?? false))>
                </label>
